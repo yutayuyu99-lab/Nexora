@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><meta name="description" content="NEXORA — découvrez des outils utiles, des alternatives gratuites et des ressources sélectionnées.">
+<title>NEXORA — Trouvez mieux.</title>
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:#101727;--panel2:#151f32;--line:#25324a;--muted:#9aa8bf;--txt:#f3f6ff;--a:#8d7cff;--b:#43d9c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24204e 0,transparent 45%),var(--bg);color:var(--txt);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1120px;margin:auto;padding:28px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.18em;font-size:21px}.brand span{color:var(--b)}.tag{color:var(--muted);font-size:13px}
+.hero{text-align:center;padding:80px 0 42px}.pill{display:inline-flex;border:1px solid #3c426a;border-radius:30px;padding:6px 12px;color:#c4c0ff;background:#171631;font-size:12px}.hero h1{font-size:clamp(38px,7vw,68px);line-height:1.04;letter-spacing:-.05em;margin:20px 0 14px}.grad{background:linear-gradient(90deg,#a99aff,#58e5d2);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:610px;margin:0 auto 28px}
+.search{display:flex;max-width:720px;margin:auto;padding:7px;background:#111a2b;border:1px solid #394765;border-radius:17px;box-shadow:0 16px 55px #0006}.search input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:white;padding:13px;font-size:15px}.search button,.primary{border:0;border-radius:12px;background:linear-gradient(110deg,#8975ff,#40cdbf);color:#071018;font-weight:800;padding:0 22px;cursor:pointer}
+.hint{font-size:12px;color:#7f8da5;margin-top:12px}
+.section{margin-top:42px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.section h2{font-size:22px;margin:0}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.filter{border:1px solid var(--line);background:#0e1523;color:#b8c4d8;border-radius:30px;padding:8px 13px;cursor:pointer}.filter.active{background:#242149;border-color:#8275ed;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.item{background:linear-gradient(145deg,#131e30,#0e1522);border:1px solid var(--line);border-radius:17px;padding:18px;min-height:180px;display:flex;flex-direction:column}.itemtop{display:flex;justify-content:space-between;align-items:center}.emoji{font-size:23px}.fav{background:transparent;border:0;color:#9aa8bf;font-size:21px;cursor:pointer}.fav.on{color:#ffd36b}.item h3{margin:12px 0 4px;font-size:17px}.item p{color:var(--muted);font-size:13px;margin:0 0 16px;flex:1}.meta{display:flex;justify-content:space-between;align-items:center;gap:8px}.cat{font-size:11px;color:#9badd0;background:#1a2940;padding:4px 8px;border-radius:20px}.visit{color:#83e5d6;text-decoration:none;font-weight:700;font-size:13px}.visit:hover{text-decoration:underline}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted);grid-column:1/-1}.bottom{margin-top:45px;padding:20px;border-top:1px solid var(--line);color:#8593aa;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.notice{border:1px solid #34405b;background:#101827;border-radius:14px;padding:14px;color:#aab8ce;font-size:12px;margin-top:28px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding-top:58px}.tag{display:none}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.search{flex-direction:column}.search button{padding:13px}.wrap{padding-inline:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">NEX<span>O</span>RA</div><div class="tag">Le bon outil, au bon endroit.</div></header>
+<section class="hero"><span class="pill">✦ Un point de départ pour le web</span><h1>Trouvez <span class="grad">mieux.</span><br>Pas forcément payant.</h1><p>Explorez des outils utiles, découvrez des alternatives gratuites et lancez vos recherches depuis un seul endroit.</p>
+<form class="search" id="searchForm"><input id="query" type="search" placeholder="Que recherchez-vous ? (ex. montage vidéo gratuit)" aria-label="Votre recherche" required><button type="submit">Rechercher ↗</button></form><div class="hint">La recherche ouvre des résultats web réels dans un nouvel onglet.</div></section>
+<section class="section"><div class="sectionhead"><div><h2>La sélection NEXORA</h2><p>Des services connus pour commencer à explorer.</p></div></div>
+<div class="filters" id="filters"><button class="filter active" data-cat="Tous">Tout</button><button class="filter" data-cat="Productivité">Productivité</button><button class="filter" data-cat="Création">Création</button><button class="filter" data-cat="Multimédia">Multimédia</button><button class="filter" data-cat="Confidentialité">Confidentialité</button><button class="filter" data-cat="Favoris">♥ Favoris</button></div>
+<div class="grid" id="cards"></div></section>
+<div class="notice">NEXORA est en version de lancement. Les recherches sont transmises au moteur choisi et les favoris restent enregistrés sur cet appareil. La gratuité, les publicités et les conditions des services externes peuvent changer : vérifiez toujours leur site officiel.</div>
+<footer class="bottom"><span>© 2026 NEXORA · Projet indépendant</span><span>Simple. Utile. À explorer.</span></footer>
+</main>
+<script>
+const tools=[
+{name:"LibreOffice",icon:"📝",cat:"Productivité",desc:"Suite bureautique gratuite et open source pour les documents, tableaux et présentations.",url:"https://www.libreoffice.org/"},
+{name:"Proton Mail",icon:"✉️",cat:"Confidentialité",desc:"Messagerie axée sur la confidentialité, avec une formule gratuite.",url:"https://proton.me/mail"},
+{name:"Bitwarden",icon:"🔐",cat:"Confidentialité",desc:"Gestionnaire de mots de passe avec une offre gratuite.",url:"https://bitwarden.com/"},
+{name:"VLC",icon:"🎬",cat:"Multimédia",desc:"Lecteur multimédia gratuit capable de lire de nombreux formats.",url:"https://www.videolan.org/vlc/"},
+{name:"GIMP",icon:"🎨",cat:"Création",desc:"Logiciel libre de retouche et de création d’images.",url:"https://www.gimp.org/"},
+{name:"Krita",icon:"🖌️",cat:"Création",desc:"Application gratuite de dessin et de peinture numérique.",url:"https://krita.org/"},
+{name:"Audacity",icon:"🎙️",cat:"Multimédia",desc:"Éditeur audio gratuit et open source.",url:"https://www.audacityteam.org/"},
+{name:"Photopea",icon:"🖼️",cat:"Création",desc:"Éditeur d’images accessible dans le navigateur. Certaines fonctions ou publicités peuvent varier.",url:"https://www.photopea.com/"},
+{name:"Joplin",icon:"📒",cat:"Productivité",desc:"Prise de notes et organisation, avec synchronisation configurable.",url:"https://joplinapp.org/"},
+{name:"DuckDuckGo",icon:"🦆",cat:"Confidentialité",desc:"Moteur de recherche proposant des options axées sur la confidentialité.",url:"https://duckduckgo.com/"},
+{name:"Nextcloud",icon:"☁️",cat:"Productivité",desc:"Plateforme open source pour fichiers et collaboration, à héberger ou utiliser via un fournisseur.",url:"https://nextcloud.com/"},
+{name:"OBS Studio",icon:"📹",cat:"Multimédia",desc:"Logiciel gratuit pour enregistrer son écran et réaliser des diffusions.",url:"https://obsproject.com/"}
+];
+let active="Tous";let favorites=JSON.parse(localStorage.getItem("nexora-favs")||"[]");
+const cards=document.getElementById("cards");
+function render(){const shown=tools.filter(t=>(active==="Tous"|| (active==="Favoris"?favorites.includes(t.name):t.cat===active)));cards.innerHTML=shown.length?shown.map(t=>'<article class="item"><div class="itemtop"><span class="emoji">'+t.icon+'</span><button class="fav '+(favorites.includes(t.name)?"on":"")+'" aria-label="Ajouter aux favoris" data-fav="'+t.name+'">'+(favorites.includes(t.name)?"★":"☆")+'</button></div><h3>'+t.name+'</h3><p>'+t.desc+'</p><div class="meta"><span class="cat">'+t.cat+'</span><a class="visit" href="'+t.url+'" target="_blank" rel="noopener noreferrer">Visiter ↗</a></div></article>').join(""):'<div class="empty">Aucun favori pour le moment. Ajoutez-en avec ☆</div>';}
+document.getElementById("filters").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;active=b.dataset.cat;document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x===b));render();});
+cards.addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;const n=b.dataset.fav;favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];localStorage.setItem("nexora-favs",JSON.stringify(favorites));render();});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=document.getElementById("query").value.trim();if(q)window.open("https://duckduckgo.com/?q="+encodeURIComponent(q),"_blank","noopener,noreferrer");});
+render();
+</script></body></html>
